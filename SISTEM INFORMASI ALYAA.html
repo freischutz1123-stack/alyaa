@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IbuSehat | Kalkulator HPL & Edukasi Kehamilan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; scroll-behavior: smooth; }
+        .bg-pink-soft { background-color: #FFF0F5; } /* Lavender Blush */
+        .bg-green-soft { background-color: #F0FFF4; } /* Honeydew */
+        .text-pink-main { color: #DB7093; } /* Pale Violet Red */
+        .text-green-main { color: #2D6A4F; } /* Dark Green */
+        .btn-green { background-color: #74C69D; }
+        .btn-green:hover { background-color: #52B788; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(219, 112, 147, 0.1); }
+    </style>
+</head>
+<body class="bg-pink-soft text-gray-700">
+
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-sm border-b border-pink-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-pink-main">Ibu<span class="text-green-main">Sehat</span></div>
+            <div class="hidden md:flex space-x-6 text-sm font-semibold">
+                <a href="#hpl" class="hover:text-pink-main transition">Hitung HPL</a>
+                <a href="#edukasi" class="hover:text-pink-main transition">Edukasi</a>
+                <a href="#usg" class="hover:text-pink-main transition">Jadwal USG</a>
+                <a href="#nutrisi" class="hover:text-pink-main transition">Nutrisi</a>
+                <a href="#pasca" class="hover:text-pink-main transition">Pasca Salin</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hpl" class="pt-32 pb-20 px-6">
+        <div class="container mx-auto max-w-4xl bg-white rounded-[3rem] p-8 md:p-16 card-shadow text-center">
+            <span class="bg-green-soft text-green-main px-4 py-1 rounded-full text-sm font-bold uppercase tracking-widest">Kalkulator Kehamilan</span>
+            <h1 class="text-3xl md:text-5xl font-bold mt-6 mb-4 text-pink-main">Kapan Si Kecil Akan Lahir?</h1>
+            <p class="text-gray-500 mb-10">Masukkan tanggal Hari Pertama Haid Terakhir (HPHT) Bunda untuk mengetahui perkiraan hari lahir.</p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <input type="date" id="hpht" class="w-full md:w-64 p-4 rounded-2xl border-2 border-pink-100 focus:border-green-300 focus:outline-none transition">
+                <button onclick="hitungHPL()" class="w-full md:w-auto btn-green text-white px-10 py-4 rounded-2xl font-bold shadow-lg transition transform hover:scale-105">Hitung Sekarang</button>
+            </div>
+
+            <div id="hasilHPL" class="hidden mt-12 p-8 bg-green-soft rounded-3xl border-2 border-green-100 animate-pulse">
+                <p class="text-green-main font-semibold uppercase text-sm mb-2">Estimasi Kelahiran Bunda:</p>
+                <h2 id="tglHPL" class="text-4xl font-extrabold text-pink-main"></h2>
+            </div>
+        </div>
+    </section>
+
+    <section id="edukasi" class="py-20 bg-green-soft">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-green-main">Mengenali Kehamilan Bunda</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-3xl border-l-8 border-green-400">
+                    <h3 class="text-xl font-bold mb-4 text-green-600">✨ Tanda Kehamilan Sehat</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>• Berat badan naik secara bertahap</li>
+                        <li>• Gerakan janin aktif (mulai UK 20 minggu)</li>
+                        <li>• Detak jantung janin normal (120-160 bpm)</li>
+                        <li>• Tekanan darah Bunda stabil (di bawah 140/90)</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-3xl border-l-8 border-pink-400">
+                    <h3 class="text-xl font-bold mb-4 text-pink-main">⚠️ Tanda Bahaya (Tidak Sehat)</h3>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>• Perdarahan dari jalan lahir</li>
+                        <li>• Nyeri perut hebat atau kontraksi dini</li>
+                        <li>• Bengkak pada wajah dan kaki disertai pusing</li>
+                        <li>• Janin tidak bergerak aktif seperti biasanya</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="usg" class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold text-pink-main mb-6">Kapan Perlu Kontrol USG?</h2>
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-pink-main italic">T1</div>
+                            <p class="text-sm"><span class="font-bold">Trimester 1:</span> Konfirmasi kehamilan, cek lokasi janin, dan detak jantung.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-green-main italic">T2</div>
+                            <p class="text-sm"><span class="font-bold">Trimester 2:</span> Cek kelainan kongenital, jenis kelamin, dan perkembangan organ.</p>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-full flex-shrink-0 flex items-center justify-center font-bold text-pink-main italic">T3</div>
+                            <p class="text-sm"><span class="font-bold">Trimester 3:</span> Cek posisi bayi, jumlah air ketuban, dan kesiapan persalinan.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 bg-pink-50 h-64 rounded-[3rem] flex items-center justify-center italic text-pink-300 border-2 border-dashed border-pink-200">
+                    Sangat disarankan minimal 4-6 kali kunjungan selama kehamilan.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nutrisi" class="py-20 bg-pink-soft">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="text-3xl font-bold text-green-main mb-8 uppercase tracking-tighter italic">Nutrisi Ibu Hamil</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-2xl text-center shadow-sm">
+                            <span class="text-2xl">🥬</span><p class="text-xs font-bold mt-2">Asam Folat (Sayuran Hijau)</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl text-center shadow-sm">
+                            <span class="text-2xl">🥚</span><p class="text-xs font-bold mt-2">Protein (Telur/Ikan)</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl text-center shadow-sm">
+                            <span class="text-2xl">🥛</span><p class="text-xs font-bold mt-2">Kalsium (Susu/Keju)</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-2xl text-center shadow-sm">
+                            <span class="text-2xl">🥩</span><p class="text-xs font-bold mt-2">Zat Besi (Daging Merah)</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-pink-main mb-8 uppercase tracking-tighter italic">Kegiatan Ringan</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-xl"><span class="w-3 h-3 bg-green-400 rounded-full"></span> Jalan pagi (15-30 menit)</li>
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-xl"><span class="w-3 h-3 bg-green-400 rounded-full"></span> Prenatal Yoga/Senam Hamil</li>
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-xl"><span class="w-3 h-3 bg-green-400 rounded-full"></span> Melatih teknik pernapasan</li>
+                        <li class="flex items-center gap-3 bg-white p-3 rounded-xl"><span class="w-3 h-3 bg-green-400 rounded-full"></span> Berenang ringan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pasca" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-green-main mb-12">Persiapan Setelah Melahirkan</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-3xl bg-pink-50 border border-pink-100">
+                    <h4 class="font-bold mb-4 text-pink-main">Perlengkapan Ibu</h4>
+                    <p class="text-sm text-gray-500 italic leading-relaxed">Pembalut nifas, korset nyaman, baju menyusui, dan alat pompa ASI.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-green-50 border border-green-100">
+                    <h4 class="font-bold mb-4 text-green-main">Perawatan Bayi</h4>
+                    <p class="text-sm text-gray-500 italic leading-relaxed">Pakaian bayi, bedong, popok, serta edukasi cara memandikan bayi.</p>
+                </div>
+                <div class="p-8 rounded-3xl bg-pink-50 border border-pink-100">
+                    <h4 class="font-bold mb-4 text-pink-main">Kesiapan Mental</h4>
+                    <p class="text-sm text-gray-500 italic leading-relaxed">Dukungan suami/keluarga, istirahat cukup, dan nutrisi untuk menyusui.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-white py-12 px-6">
+        <div class="container mx-auto text-center">
+            <p class="text-pink-main font-bold text-xl mb-4">IbuSehat</p>
+            <p class="text-gray-400 text-sm">Mari jaga kehamilan dengan cinta dan edukasi yang tepat.</p>
+            <p class="mt-8 text-xs text-gray-600">&copy; 2026 Promosi Kesehatan Kebidanan. Semua Hak Dilindungi.</p>
+        </div>
+    </footer>
+
+    <script>
+        function hitungHPL() {
+            const hpht = document.getElementById('hpht').value;
+            if (!hpht) {
+                alert("Bunda, silakan pilih tanggal HPHT-nya dulu ya.");
+                return;
+            }
+
+            const tglAwal = new Date(hpht);
+            // Rumus: HPHT + 280 Hari
+            const hpl = new Date(tglAwal.setDate(tglAwal.getDate() + 280));
+
+            const opsi = { year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedHPL = hpl.toLocaleDateString('id-ID', opsi);
+
+            document.getElementById('tglHPL').innerText = formattedHPL;
+            document.getElementById('hasilHPL').classList.remove('hidden');
+            
+            // Scroll otomatis ke hasil
+            document.getElementById('hasilHPL').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
